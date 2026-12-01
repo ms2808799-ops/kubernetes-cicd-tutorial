@@ -61,7 +61,7 @@ jobs:
         cd GitOps
 
         # Replace Old Image Tag -> ghcr.io/${{ github.repository }}:${{ github.sha}}
-        sed -i "s|"image:ghcr.io/${{ github.repository }}**|${{ github.repository }}:${{ github.sha}}|g" deployment.yaml
+        sed -i "s|"image: ghcr.io/rslim087a**|${{ github.repository }}:${{ github.sha}}|g" deployment.yaml
 
         # Configurations 
         git config --global user.name "GitHub Actions"
