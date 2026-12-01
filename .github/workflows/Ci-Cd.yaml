@@ -63,7 +63,7 @@ jobs:
         cat deployment.yaml 
 
         # Replace Old Image Tag -> ghcr.io/${{ github.repository }}:${{ github.sha}}
-        sed -i "s|image: ghcr.io/${{ github.repository}}:.*|image : ghcr.io/${{ github.repository }}:${{ github.sha }}|g" deployment.yaml
+        sed -i "s|image : ghcr.io/ms2808799-ops/kubernetes-cicd-tutorial:.*|image : ghcr.io/${{ github.repository }}:${{ github.sha }}|g" deployment.yaml
 
         cat deployment.yaml
 
