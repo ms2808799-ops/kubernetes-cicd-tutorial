@@ -43,11 +43,13 @@ jobs:
 
     - name: Update GitOps Repository
       shell: bash
+      env:
+        GIT_TOKEN: GITOPS_PAT
       run: |
         
         # Configure git credential store
         git config --global credential.helper store
-        echo "https://${GIT_TOKEN@github.com}:x-oauth-basic@github.com" > ~/.git-credentials
+        echo "https://${GIT_TOKEN}:x-oauth-basic@github.com" > ~/.git-credentials
 
         # Delete Old Repo 
         rm -rf GitOps
