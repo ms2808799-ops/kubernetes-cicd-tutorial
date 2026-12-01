@@ -51,7 +51,7 @@ jobs:
         
         # Configure git credential store
         git config --global credential.helper store
-        echo "https://${GIT_TOKEN}:x-oauth-basic@github.com" > ~/.git-credentials
+        printf 'https://x-access-token:%s@github.com\n' "$GIT_TOKEN" > ~/.git-credentials
 
         # Delete Old Repo 
         rm -rf GitOps
