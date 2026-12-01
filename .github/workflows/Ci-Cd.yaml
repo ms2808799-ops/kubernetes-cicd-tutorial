@@ -60,8 +60,12 @@ jobs:
         git clone https://github.com/ms2808799-ops/grade-api-gitops.git GitOps
         cd GitOps
 
+        cat deployment.yaml 
+
         # Replace Old Image Tag -> ghcr.io/${{ github.repository }}:${{ github.sha}}
         sed -i "s|image: ghcr.io/${{ github.repository}}:.*|image : ghcr.io/${{ github.repository }}:${{ github.sha}}|g" deployment.yaml
+
+        cat deployment.yaml
 
         # Configurations 
         git config --global user.name "GitHub Actions"
