@@ -45,11 +45,12 @@ jobs:
         name : Update GitOps Repository
         shell: bash
         env: 
-          GIT_PAT : GITOPS_PAT
+          GIT_PAT : ${{ secrets.GITOPS_PAT }}
         run : |
           #  Store Github Credentials
           git config --global credential.helper store
-          echo "https://${GIT_PAT}:x-oauth-basic@github.com" > ~/.git-credentials 
+          printf 'https://x-access-token:%s@github.com\n' "$GIT_PAT" > ~/.git-credentials
+
 
           # Starting Termianl Commands
 
@@ -74,7 +75,7 @@ jobs:
           git config --global user.email "actions-user@github.com"
 
           git add .
-          git commit -m "Update Image Tag to ${{.github.sha}}"
+          git commit -m "Update Image Tag to ${{ github.sha }}"
 
           git push origin main 
 
